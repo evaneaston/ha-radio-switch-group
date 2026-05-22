@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Radio Switch Group",
+        "description": "Pick the label whose member entities should behave as a radio group.",
+        "data": {
+          "label": "Label",
+          "mode": "Mode",
+          "preferred_member": "Preferred member (required when mode = force_one_always_on)",
+          "reconcile_interval_minutes": "Reconcile interval (minutes)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "A Radio Switch Group is already configured for this label."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radio Switch Group options",
+        "data": {
+          "label": "Label",
+          "mode": "Mode",
+          "preferred_member": "Preferred member (filtered to entities with this label)",
+          "reconcile_interval_minutes": "Reconcile interval (minutes)"
+        }
+      }
+    },
+    "error": {
+      "label_already_configured": "Another Radio Switch Group is already configured for this label."
+    }
+  },
+  "selector": {
+    "mode": {
+      "options": {
+        "allow_all_off": "Users may leave all members off",
+        "force_one_always_on": "If no member is on, reactivate the preferred member"
+      }
+    }
+  }
+}

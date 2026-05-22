@@ -1,0 +1,12 @@
+{
+  "domain": "radio_switch_group",
+  "name": "Radio Switch Group",
+  "version": "0.0.1",
+  "documentation": "https://github.com/evaneaston/ha-radio-switch-group",
+  "issue_tracker": "https://github.com/evaneaston/ha-apps/issues",
+  "codeowners": ["@evaneaston"],
+  "config_flow": true,
+  "iot_class": "local_push",
+  "integration_type": "service",
+  "requirements": []
+}
