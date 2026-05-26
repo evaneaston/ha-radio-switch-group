@@ -45,7 +45,13 @@ _DATA_SCHEMA = vol.Schema(
                 translation_key="mode",
             )
         ),
-        vol.Optional(CONF_PREFERRED_MEMBER, default=""): EntitySelector(
+        # No default for preferred_member — passing default="" trips
+        # EntitySelector's validation ("" is not a valid entity_id) and
+        # the form rejects every submit where the user hasn't picked an
+        # entity. Letting the key be omitted is the HA-native idiom for
+        # "no selection." The integration treats missing / None / "" as
+        # equivalent (see LabeledGroupTracker._refresh_options).
+        vol.Optional(CONF_PREFERRED_MEMBER): EntitySelector(
             EntitySelectorConfig(domain=["switch", "input_boolean"])
         ),
         vol.Required(
@@ -64,6 +70,15 @@ def _build_options_schema(
     valid_preferred: list[str],
 ) -> vol.Schema:
     """Build the options-flow schema, with preferred_member filtered to valid_preferred."""
+    # Same reason as _DATA_SCHEMA: never pass default="" to an EntitySelector;
+    # it rejects "" as not-an-entity-id and the form fails to submit when the
+    # user wants no preferred member. Use `description={"suggested_value": ...}`
+    # to pre-populate the picker from the saved value without enforcing it.
+    preferred_marker_kwargs: dict[str, Any] = {}
+    saved_preferred = current.get(CONF_PREFERRED_MEMBER)
+    if saved_preferred:
+        preferred_marker_kwargs["description"] = {"suggested_value": saved_preferred}
+
     return vol.Schema(
         {
             vol.Required(
@@ -80,7 +95,7 @@ def _build_options_schema(
             ),
             vol.Optional(
                 CONF_PREFERRED_MEMBER,
-                default=current.get(CONF_PREFERRED_MEMBER, ""),
+                **preferred_marker_kwargs,
             ): EntitySelector(
                 EntitySelectorConfig(
                     domain=["switch", "input_boolean"],

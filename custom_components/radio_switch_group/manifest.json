@@ -1,7 +1,7 @@
 {
   "domain": "radio_switch_group",
   "name": "Radio Switch Group",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "documentation": "https://github.com/evaneaston/ha-radio-switch-group",
   "issue_tracker": "https://github.com/evaneaston/ha-apps/issues",
   "codeowners": ["@evaneaston"],
